@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="chat-container">
+    <div class="login-form" id="loginForm">
+      <div id="loginSection">
+        <h3>Iniciar Sesión</h3>
+        <input type="text" id="loginUsername" placeholder="Usuario" />
+        <input type="password" id="loginPassword" placeholder="Contraseña" />
+        <button class="login-btn" onclick="login()">Entrar</button>
+        <div class="error-msg" id="loginError" style="display:none;"></div>
+        <div class="toggle-link" onclick="showRegister()">Si no tienes cuenta registrate Tocando aqui</div>
+      </div>
+      
+      <div id="registerSection" style="display:none;">
+        <h3>Crear Cuenta</h3>
+        <input type="text" id="registerUsername" placeholder="Usuario (mínimo 3 caracteres)" />
+        <input type="password" id="registerPassword" placeholder="Contraseña (mínimo 6 caracteres)" />
+        <input type="password" id="confirmPassword" placeholder="Confirmar contraseña" />
+        <button class="register-btn" onclick="register()">Crear Cuenta</button>
+        <div class="error-msg" id="registerError" style="display:none;"></div>
+        <div class="toggle-link" onclick="showLogin()">si ya tienes cuenta inicia sesion</div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h3 id="currentUserName">Chat</h3>
+      </div>
+      
+      <div class="sidebar-tabs">
+        <button class="tab active" onclick="showUsersTab()">Buscar Personas</button>
+        <button class="tab" onclick="showFriendsTab()">Amigos</button>
+        <button class="tab" onclick="showRequestsTab()">Solicitudes de amistad</button>
+      </div>
+      
+      <div class="sidebar-content">
+        <div id="usersTab">
+          <div class="user-search">
+            <input type="text" id="userSearch" class="search-input" placeholder="Buscar usuario..." oninput="searchUsers()">
+          </div>
+          <div id="usersList"></div>
+        </div>
+        
+        <div id="friendsTab" style="display:none;">
+          <div id="friendsList"></div>
+        </div>
+        
+        <div id="requestsTab" style="display:none;">
+          <div id="requestsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-chat">
+      <div class="chat-header">
+        <h3 id="chatTitle">Chat General</h3>
+      </div>
+      
+      <div class="chat-messages" id="chatMessages"></div>
+      
+      <div class="chat-input-container">
+        <div class="chat-input">
+          <input type="text" id="messageInput" class="message-input" placeholder="Escribir mensaje..." />
+          <div class="input-actions">
+            <button class="media-btn" onclick="selectImage()">📷</button>
+            <button class="media-btn" id="voiceBtn" onclick="toggleRecording()">🎤</button>
+            <button class="send-btn" onclick="sendMessage()">Enviar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="imageInput" class="hidden-input" accept="image/*" onchange="handleImageSelect()">
+
+  <script src="script.js"></script>
+</body>
+</html>
